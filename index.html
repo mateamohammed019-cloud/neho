@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎓 مبروك التخرج يا دكتور الصيدلة 💊</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle, #a0e7e5, #b4f8c8, #caffbf);
+      font-family: 'Cairo', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      padding-top: 60px;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(90deg, #00b4d8, #48cae4, #90e0ef);
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.2em;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0, 180, 216, 0.6);
+      padding: 35px;
+      text-align: center;
+      color: #003049;
+      max-width: 400px;
+      z-index: 10;
+      animation: pulse 1.8s infinite ease-in-out, glow 2s infinite alternate;
+    }
+
+    h1 { font-size: 1.8em; margin-bottom: 15px; }
+    p { font-size: 1.1em; line-height: 1.8; text-shadow: 0 0 4px rgba(255,255,255,0.5); }
+
+    .grad-btn {
+      margin-top: 25px;
+      padding: 10px 25px;
+      background: #0077b6;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .grad-btn:hover { background: #0096c7; transform: scale(1.1); box-shadow: 0 0 15px #48cae4; }
+
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+    @keyframes glow { from { box-shadow: 0 0 10px #48cae4; } to { box-shadow: 0 0 40px #00b4d8; } }
+
+    /* 💊 العناصر المتطايرة */
+    .floating {
+      position: absolute;
+      bottom: -30px;
+      font-size: 22px;
+      opacity: 0.85;
+      animation: floatUp linear forwards;
+      user-select: none;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    @media (max-width: 500px) { .card { width: 90%; padding: 25px; } h1 { font-size: 1.6em; } }
+  </style>
+</head>
+<body>
+  <nav>🎓 ألف مبروك التخرج يا دكتور الصيدلة 💊</nav>
+
+  <div class="card">
+    <h1>✨ لحظة الفخر والإنجاز ✨</h1>
+    <p>
+      اليوم نحتفل بك وبكل ما أنجزته..<br>
+      تعب السنين أصبح وسامًا على صدرك 🎓<br>
+      فخورون بك يا دكتور، فالعالم ينتظرك لتمنحه الدواء والأمل 💊💙
+    </p>
+    <button class="grad-btn" onclick="window.location.href='graduate.html'">تابع الرحلة 🌟</button>
+  </div>
+
+  <!-- 🎵 موسيقى -->
+  <audio id="bg-music" loop>
+    <source src="Katy Perry - Firework (Lyrics).mp3" type="audio/mpeg">
+  </audio>
+  <button class="grad-btn" style="position:fixed;bottom:15px;" onclick="playMusic()">🎵 تشغيل الموسيقى</button>
+
+  <script>
+    const emojis = ['💊','💉','🧪','❤️','💙','📜','✨','🌸'];
+    function createFloating(){
+      const el=document.createElement('div');
+      el.classList.add('floating');
+      el.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+      el.style.left=Math.random()*100+'vw';
+      el.style.fontSize=(Math.random()*25+15)+'px';
+      const duration=Math.random()*3+5;
+      el.style.animationDuration=duration+'s';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),duration*1000);
+    }
+    setInterval(createFloating,300);
+
+    function playMusic(){
+      const music=document.getElementById('bg-music');
+      music.play();
+    }
+  </script>
+</body>
+</html>

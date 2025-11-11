@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌟 رحلة النجاح مستمرة 💊</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle, #90e0ef, #48cae4, #00b4d8);
+      font-family: 'Cairo', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      padding-top: 60px;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(90deg, #0077b6, #0096c7, #00b4d8);
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.2em;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .message {
+      text-align: center;
+      color: #fff;
+      padding: 35px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 25px rgba(0, 150, 199, 0.6);
+      z-index: 10;
+      max-width: 400px;
+      animation: pulse 1.8s infinite ease-in-out, glow 2s infinite alternate;
+    }
+
+    h2 {
+      font-size: 2em;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.1em;
+      line-height: 1.8;
+      text-shadow: 0 0 5px rgba(255,255,255,0.4);
+    }
+
+    .back-btn {
+      margin-top: 30px;
+      padding: 10px 25px;
+      background: #fff;
+      color: #0077b6;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: #0077b6;
+      color: #fff;
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #48cae4;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 10px #48cae4; }
+      to { box-shadow: 0 0 40px #00b4d8; }
+    }
+
+    .pill {
+      position: absolute;
+      bottom: -30px;
+      color: #fff;
+      font-size: 22px;
+      opacity: 0.8;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.4); opacity: 0; }
+    }
+
+    @media (max-width: 500px) {
+      h2 { font-size: 1.6em; }
+      .message { width: 90%; padding: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>💊 رحلة النجاح مستمرة 🎓</nav>
+
+  <div class="message">
+    <h2>🌟 دكتور الصيدلة الجديد 🌟</h2>
+    <p>
+      اليوم تنتهي مرحلة، وتبدأ أخرى أجمل..<br>
+      بين أنابيب المختبر وأمل الشفاء 💉💙<br>
+      سيبقى اسمك لامعًا بين الناجحين، مبارك لك التخرج 🎓✨
+    </p>
+    <button class="back-btn" onclick="window.location.href='index.html'">⬅ العودة للاحتفال 🎉</button>
+    <button class="back-btn" onclick="window.location.href='hanaa.html'">💙 تهنئة خاصة لهناء منصور 🎓</button>
+
+  </div>
+
+  <script>
+    function createPill() {
+      const pill = document.createElement('div');
+      pill.classList.add('pill');
+      pill.innerHTML = '💊';
+      document.body.appendChild(pill);
+
+      pill.style.left = Math.random() * 100 + 'vw';
+      const size = Math.random() * 25 + 15;
+      pill.style.fontSize = size + 'px';
+      const duration = Math.random() * 3 + 4;
+      pill.style.animationDuration = duration + 's';
+      setTimeout(() => pill.remove(), duration * 1000);
+    }
+    setInterval(createPill, 300);
+  </script>
+</body>
+</html>

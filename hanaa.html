@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎓 تهنئة للطالبة هناء منصور 💙</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle, #caf0f8, #90e0ef, #48cae4);
+      font-family: 'Cairo', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      padding-top: 60px;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(90deg, #00b4d8, #0096c7, #0077b6);
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.2em;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      z-index: 1000;
+    }
+
+    .message {
+      text-align: center;
+      color: #003049;
+      padding: 35px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 25px rgba(0, 119, 182, 0.6);
+      z-index: 10;
+      max-width: 420px;
+      animation: pulse 1.8s infinite ease-in-out, glow 2s infinite alternate;
+    }
+
+    h2 {
+      font-size: 2em;
+      margin-bottom: 15px;
+      color: #0077b6;
+    }
+
+    p {
+      font-size: 1.1em;
+      line-height: 1.8;
+      text-shadow: 0 0 5px rgba(255,255,255,0.3);
+    }
+
+    .btns {
+      margin-top: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 25px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn {
+      background: #0077b6;
+      color: #fff;
+    }
+    .back-btn:hover {
+      background: #0096c7;
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #48cae4;
+    }
+
+    .replay-btn {
+      background: #fff;
+      color: #0077b6;
+    }
+    .replay-btn:hover {
+      background: #0077b6;
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 10px #48cae4; }
+      to { box-shadow: 0 0 40px #00b4d8; }
+    }
+
+    /* 💊 العناصر المتطايرة */
+    .floating {
+      position: absolute;
+      bottom: -30px;
+      font-size: 22px;
+      opacity: 0.85;
+      animation: floatUp linear forwards;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    @media (max-width: 500px) {
+      h2 { font-size: 1.6em; }
+      .message { width: 90%; padding: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>💙 تهنئة للطالبة هناء منصور 🎓</nav>
+
+  <div class="message">
+    <h2>🎓 ألف مبروك يا هناء 💊</h2>
+    <p>
+      بكل فخر واعتزاز نرفع القبعة لكِ 👩‍⚕️💙<br>
+      سنوات من السهر والجد أثمرت اليوم نجاحًا باهرًا 🌟<br>
+      هنيئًا لكِ لقب "دكتورة الصيدلة" 🎓💊<br>
+      ومن القلب نقول: مزيدًا من التألق يا نيهو ❤️❤️
+    </p>
+    <div class="btns">
+      <button class="back-btn" onclick="window.location.href='graduate.html'">⬅ عودة للصفحة السابقة</button>
+      <button class="replay-btn" onclick="window.location.href='index.html'">🏅 ابدأ الاحتفال من البداية 🎉</button>
+    </div>
+  </div>
+
+  <audio id="celebrate" autoplay loop>
+    <source src="Katy Perry - Firework (Lyrics).mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const emojis = ['💊', '💉', '🧪', '❤️', '💙', '📜', '✨', '🌸'];
+    function createFloating() {
+      const item = document.createElement('div');
+      item.classList.add('floating');
+      item.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+      document.body.appendChild(item);
+
+      item.style.left = Math.random() * 100 + 'vw';
+      const size = Math.random() * 25 + 15;
+      item.style.fontSize = size + 'px';
+      const duration = Math.random() * 3 + 5;
+      item.style.animationDuration = duration + 's';
+      setTimeout(() => item.remove(), duration * 1000);
+    }
+    setInterval(createFloating, 300);
+  </script>
+</body>
+</html>
